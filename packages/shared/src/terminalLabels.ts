@@ -1,5 +1,3 @@
-import type { TerminalSummary } from "@t3tools/contracts";
-
 /** Id prefix reserved for terminals opened through the terminal MCP tools. */
 export const AGENT_TERMINAL_ID_PREFIX = "agent";
 
@@ -7,7 +5,7 @@ export function isAgentTerminalId(terminalId: string): boolean {
   return /^agent-\d+$/.test(terminalId);
 }
 
-function terminalNumber(terminalId: string): string | undefined {
+export function terminalNumber(terminalId: string): string | undefined {
   return /^term(?:inal)?-(\d+)(?:-[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})?$/i.exec(
     terminalId,
   )?.[1];
@@ -24,17 +22,6 @@ export function getTerminalLabel(terminalId: string): string {
   }
 
   return terminalId;
-}
-
-export function resolveTerminalSessionLabel(
-  terminalId: string,
-  summary: Pick<TerminalSummary, "label"> | null | undefined,
-): string {
-  const trimmed = summary?.label?.trim();
-  if (trimmed && trimmed.length > 0) {
-    return trimmed;
-  }
-  return getTerminalLabel(terminalId);
 }
 
 /** Append a UUID when metadata is unavailable to avoid reusing unseen host sessions. */

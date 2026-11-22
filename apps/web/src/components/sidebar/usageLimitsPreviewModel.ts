@@ -1,5 +1,6 @@
 import type { ServerProviderUsageWindow } from "@t3tools/contracts";
-import { formatDuration, type LimitPool, type LimitPoolWindow } from "@t3tools/shared/usageLimits";
+import type { LimitPool, LimitPoolWindow } from "@t3tools/shared/usageLimits";
+import { formatDuration } from "@t3tools/shared/usageLimitsCopy";
 
 /** Sidebar toggle for Cursor and OpenCode Go. The Limits page always lists them. */
 export const SIDEBAR_PROVIDER_LIMITS_KEY = "t3code:sidebar-provider-limits:v1";
