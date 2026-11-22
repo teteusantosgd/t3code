@@ -290,6 +290,7 @@ const makeStubTerminalManager = (): StubTerminalManager => {
       close,
       closeIdle: () => Effect.void,
       closeOnSettle: () => Effect.void,
+      hasActiveSubprocess: () => Effect.succeed(false),
       subscribe,
       subscribeMetadata,
       readAllTerminalMetadata,
