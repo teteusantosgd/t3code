@@ -33,14 +33,16 @@ export function isMainWindowPermissionAllowed(
   origin: string | undefined,
   appUrl: string,
 ): boolean {
-  return permission === "media"
-    ? isAppUrl(origin, appUrl)
-    : permission !== "deprecated-sync-clipboard-read";
+  if (permission === "media") return isAppUrl(origin, appUrl);
+  // Chromium asks for `openExternal` before handing a navigation to an OS protocol handler, and
+  // grants it when nothing answers. External links are opened through ElectronShell only.
+  return permission !== "openExternal" && permission !== "deprecated-sync-clipboard-read";
 }
 
 /**
- * Installs the main window session's permission handlers. Only `media` is
- * decided here. Synchronous clipboard reads keep Electron's default denial.
+ * Installs the main window session's permission handlers. `media` is decided
+ * per frame, `openExternal` is denied, and synchronous clipboard reads keep
+ * Electron's default denial.
  */
 export function installMainWindowPermissionHandlers(
   session: Electron.Session,

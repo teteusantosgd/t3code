@@ -40,6 +40,7 @@ function window(
     remainingPercent: 50,
     usedPercent: 50,
     pace: null,
+    paceRemainingPercent: null,
     resets: [],
   };
 }

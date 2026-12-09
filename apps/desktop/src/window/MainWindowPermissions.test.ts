@@ -58,3 +58,8 @@ it("denies synchronous clipboard reads for embedded origins and the app shell", 
   expect(isMainWindowPermissionAllowed("media", "https://example.com/frame", APP_URL)).toBe(false);
   expect(isMainWindowPermissionAllowed("media", APP_URL, APP_URL)).toBe(true);
 });
+
+it("denies handing a navigation to an OS protocol handler", () => {
+  expect(isMainWindowPermissionAllowed("openExternal", APP_URL, APP_URL)).toBe(false);
+  expect(isMainWindowPermissionAllowed("notifications", APP_URL, APP_URL)).toBe(true);
+});
